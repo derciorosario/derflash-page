@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Derflash | Advanced Technology from Mozambique</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #020617; overflow-x: hidden; font-family: 'Inter', sans-serif; }
+        @keyframes float { 0% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-20px) rotate(2deg); } 100% { transform: translateY(0px) rotate(0deg); } }
+        @keyframes drift { 0% { transform: translate(0,0) rotate(0deg); } 33% { transform: translate(30px,-20px) rotate(120deg); } 66% { transform: translate(-20px,15px) rotate(240deg); } 100% { transform: translate(0,0) rotate(360deg); } }
+        @keyframes dash { to { stroke-dashoffset: -200; } }
+        @keyframes textReveal { 0% { opacity: 0; transform: translateY(30px) skewY(5deg); filter: blur(10px); } 100% { opacity: 1; transform: translateY(0) skewY(0); filter: blur(0); } }
+        @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-drift-slow { animation: drift 20s linear infinite; }
+        .animate-drift-medium { animation: drift 25s reverse linear infinite; }
+        .animate-spin-slow { animation: spin 20s linear infinite; }
+        .animate-spin-reverse { animation: spinReverse 24s linear infinite; }
+        .hero-text-reveal { animation: textReveal 0.9s cubic-bezier(0.23,1,0.32,1) forwards; }
+        .hero-delay-1 { animation-delay: 0.1s; opacity: 0; animation-fill-mode: forwards; }
+        .hero-delay-2 { animation-delay: 0.3s; opacity: 0; animation-fill-mode: forwards; }
+        .hero-delay-3 { animation-delay: 0.6s; opacity: 0; animation-fill-mode: forwards; }
+        .hero-delay-4 { animation-delay: 0.9s; opacity: 0; animation-fill-mode: forwards; }
+        .circuit-line { stroke-dasharray: 10 15; animation: dash 20s linear infinite; }
+        .glow-text-gradient { background: linear-gradient(135deg,#38BDF8 0%,#818CF8 40%,#A78BFA 70%,#38BDF8 100%); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 4s linear infinite; }
+        .noise-overlay { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); opacity: 0.02; pointer-events: none; }
+        .glass-panel { background: rgba(15,23,42,0.55); backdrop-filter: blur(12px); border: 1px solid rgba(56,189,248,0.2); }
+        .hex-bg { background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L55 18.5 L55 41.5 L30 55 L5 41.5 L5 18.5 Z' fill='none' stroke='%2338BDF8' stroke-width='0.4' stroke-opacity='0.15'/%3E%3C/svg%3E"); background-repeat: repeat; }
+        .glow-border-card { position: relative; background: rgba(15,23,42,0.6); backdrop-filter: blur(4px); border: 1px solid rgba(56,189,248,0.15); transition: all 0.3s ease; }
+        .glow-border-card:hover { border-color: rgba(56,189,248,0.5); box-shadow: 0 8px 30px rgba(56,189,248,0.12); }
+        .card-hover { transition: all 0.4s cubic-bezier(0.2,0.9,0.4,1.1); }
+        .card-hover:hover { transform: translateY(-6px); }
+        .contact-input { background: rgba(15,23,42,0.7); border: 1px solid rgba(56,189,248,0.2); transition: all 0.2s ease; }
+        .contact-input:focus { outline: none; border-color: #38BDF8; box-shadow: 0 0 0 3px rgba(56,189,248,0.1); }
+
+        /* Language toggle active state */
+        #langToggle { display: flex !important; }
+        #langToggle.lang-active-pt { border-color: rgba(56,189,248,0.5); background: rgba(56,189,248,0.1); }
+    </style>
+</head>
+<body class="antialiased text-white overflow-x-hidden">
+
+    <!-- Background layers -->
+    <div class="fixed inset-0 hex-bg opacity-30 z-0"></div>
+    <div class="fixed inset-0 noise-overlay z-0"></div>
+    <div class="fixed top-[-30%] left-[-20%] w-[800px] h-[800px] bg-gradient-to-br from-cyan-500/20 via-blue-600/10 to-transparent rounded-full blur-[130px] animate-pulse z-0"></div>
+    <div class="fixed bottom-[-20%] right-[-10%] w-[700px] h-[700px] bg-gradient-to-tl from-indigo-500/15 to-purple-600/5 rounded-full blur-[120px] z-0"></div>
+    <div class="fixed top-[40%] left-[30%] w-[500px] h-[500px] bg-cyan-400/5 rounded-full blur-[100px] animate-drift-slow z-0"></div>
+    <div class="fixed top-[15%] right-[8%] w-64 h-64 rounded-full bg-gradient-to-r from-cyan-400/5 to-blue-500/5 blur-3xl animate-float z-0"></div>
+    <div class="fixed bottom-[20%] left-[5%] w-80 h-80 rounded-full bg-indigo-500/5 blur-3xl animate-drift-medium z-0"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-darker/60 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 py-4">
+            <div class="flex justify-between items-center">
+                <div class="relative flex items-center gap-2">
+                    <img src="/img/logo/logo.png" alt="Derflash" class="h-6 w-auto" style="max-width:100px;">
+                    <h1 class="font-bold tracking-widest text-sm">DERFLASH</h1>
+                </div>
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="#portfolio" class="text-slate-300 hover:text-cyan-400 transition-all duration-300 relative group" data-i18n="nav_portfolio">Portfolio<span class="absolute -bottom-1 left-0 w-0 h-px bg-cyan-400 group-hover:w-full transition-all duration-300"></span></a>
+                    <a href="#contact" class="text-slate-300 hover:text-cyan-400 transition-all duration-300 relative group" data-i18n="nav_contact">Contact<span class="absolute -bottom-1 left-0 w-0 h-px bg-cyan-400 group-hover:w-full transition-all"></span></a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <!-- Language Toggle Button — visible, no hidden class -->
+                    <button id="langToggle" class="bg-white/5 hover:bg-white/10 border border-white/20 hover:border-cyan-400/50 text-white px-4 py-2 rounded-full text-sm font-semibold transition-all flex items-center gap-2 backdrop-blur-sm">
+                        <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                        <span id="currentLang" class="tracking-wide font-mono text-xs">EN</span>
+                        <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <a href="#contact" class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 px-5 py-2.5 rounded-full text-sm font-semibold transition-all shadow-lg shadow-cyan-500/25" data-i18n="nav_cta">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden z-10 pt-24">
+        <!-- Circuit background -->
+        <div class="absolute inset-0 w-full h-full z-0 opacity-30 pointer-events-none">
+            <svg class="absolute top-0 left-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.6"/>
+                        <stop offset="100%" stop-color="#818CF8" stop-opacity="0.1"/>
+                    </linearGradient>
+                </defs>
+                <path d="M0 200 L200 200 L250 150 L400 150 L450 100 L600 100" stroke="url(#lineGrad)" stroke-width="1.5" fill="none" class="circuit-line"/>
+                <path d="M800 500 L650 500 L600 450 L450 450 L400 400 L300 400" stroke="url(#lineGrad)" stroke-width="1.2" fill="none" class="circuit-line" style="animation-duration:25s"/>
+                <path d="M100 700 L300 700 L350 650 L550 650 L600 600 L800 600" stroke="url(#lineGrad)" stroke-width="1" fill="none" class="circuit-line" style="animation-duration:18s"/>
+                <circle cx="250" cy="150" r="4" fill="#38BDF8" opacity="0.8"><animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/></circle>
+                <circle cx="600" cy="100" r="3" fill="#A78BFA" opacity="0.9"><animate attributeName="opacity" values="0.5;1;0.5" dur="1.5s" repeatCount="indefinite"/></circle>
+                <circle cx="400" cy="400" r="3.5" fill="#38BDF8"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="3s" repeatCount="indefinite"/></circle>
+            </svg>
+        </div>
+
+        <div class="absolute top-[20%] left-[5%] w-24 h-24 border border-cyan-400/20 rounded-2xl rotate-12 animate-float hidden lg:block"></div>
+        <div class="absolute bottom-[18%] right-[7%] w-32 h-32 border border-indigo-400/20 rounded-full animate-drift-medium hidden lg:block"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-20 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <!-- Status badge -->
+                    <div class="inline-flex items-center gap-2 bg-white/5 backdrop-blur-md border border-cyan-500/30 rounded-full px-4 py-1.5 hero-delay-1 hero-text-reveal">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+                        </span>
+                        <span class="text-xs font-mono tracking-wider text-cyan-300" data-i18n="hero_tag">// TECH ECOSYSTEM</span>
+                    </div>
+
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.15] hero-delay-2 hero-text-reveal">
+                        <span class="block text-white/90" data-i18n="hero_h1_line1">Engineering the</span>
+                        <span class="glow-text-gradient" data-i18n="hero_h1_line2">digital frontier</span>
+                        <span class="block text-white/80 text-4xl md:text-5xl lg:text-6xl mt-2" data-i18n="hero_h1_line3">from Mozambique.</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-lg md:text-xl max-w-xl leading-relaxed hero-delay-3 hero-text-reveal" data-i18n="hero_desc">
+                        Mozambican technology company solving real-world problems. We build web platforms, mobile applications and complex modular systems that deliver measurable business results.
+                    </p>
+
+                    <div class="flex flex-wrap gap-5 pt-4 hero-delay-4 hero-text-reveal">
+                        <a href="#portfolio" class="group relative overflow-hidden bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full px-8 py-3.5 font-semibold text-white shadow-xl shadow-cyan-500/30 transition-all duration-300 hover:scale-[1.02]">
+                            <span class="relative z-10 flex items-center gap-2">
+                                <span data-i18n="hero_cta_explore">Explore solutions</span>
+                                <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                            </span>
+                            <div class="absolute inset-0 -translate-x-full group-hover:translate-x-0 transition-transform duration-500 bg-gradient-to-r from-white/20 to-transparent"></div>
+                        </a>
+                        <a href="#contact" class="relative border border-white/20 hover:border-cyan-400/60 rounded-full px-8 py-3.5 font-medium text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/5">
+                            <span class="flex items-center gap-2">
+                                <span data-i18n="hero_cta_connect">Connect with us</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                            </span>
+                        </a>
+                    </div>
+
+                    <div class="flex flex-wrap gap-8 pt-10 border-t border-white/10 mt-4">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-cyan-500/20 flex items-center justify-center"><svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg></div>
+                            <span class="text-sm text-slate-400" data-i18n="hero_badge_security">Enterprise-grade security</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-indigo-500/20 flex items-center justify-center"><svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg></div>
+                            <span class="text-sm text-slate-400" data-i18n="hero_badge_ai">AI-ready infrastructure</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right visual -->
+                <div class="relative hidden lg:flex justify-center items-center">
+                    <div class="relative w-[400px] h-[400px] md:w-[480px] md:h-[480px]">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-40 h-40 rounded-full bg-gradient-to-tr from-cyan-500/30 to-blue-600/30 blur-2xl animate-pulse"></div>
+                            <div class="absolute w-28 h-28 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 shadow-2xl shadow-cyan-500/50 flex items-center justify-center">
+                                <img src="/img/logo/logo.png" alt="Derflash" class="h-10 w-auto" style="max-width:120px;">
+                            </div>
+                        </div>
+                        <svg class="absolute inset-0 w-full h-full" style="animation: spin 12s linear infinite;" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="240" cy="240" r="180" fill="none" stroke="rgba(56,189,248,0.3)" stroke-width="1.5" stroke-dasharray="80 100"/>
+                            <circle cx="240" cy="240" r="150" fill="none" stroke="rgba(129,140,248,0.25)" stroke-width="1" stroke-dasharray="40 60"/>
+                            <circle cx="240" cy="240" r="120" fill="none" stroke="rgba(56,189,248,0.4)" stroke-width="2" stroke-dasharray="10 20"/>
+                        </svg>
+                        <svg class="absolute inset-0 w-full h-full" style="animation: spinReverse 18s linear infinite;" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="240" cy="240" r="200" fill="none" stroke="rgba(167,139,250,0.2)" stroke-width="1" stroke-dasharray="30 70"/>
+                        </svg>
+                        <div class="absolute top-[10%] left-[20%] w-3 h-3 bg-cyan-400 rounded-full shadow-lg shadow-cyan-400/50 animate-pulse"></div>
+                        <div class="absolute bottom-[20%] right-[15%] w-2 h-2 bg-indigo-400 rounded-full shadow-lg shadow-indigo-400/50"></div>
+                        <div class="absolute top-[30%] right-[25%] w-2.5 h-2.5 bg-blue-300 rounded-full animate-ping opacity-60"></div>
+                        <div class="absolute bottom-[35%] left-[15%] w-1.5 h-1.5 bg-cyan-300 rounded-full"></div>
+                        <div class="absolute -right-8 top-1/2 transform -translate-y-1/2 w-20 h-px bg-gradient-to-l from-cyan-400/0 via-cyan-400/80 to-cyan-400/0"></div>
+                        <div class="absolute -left-8 bottom-1/3 w-16 h-px bg-gradient-to-r from-indigo-400/0 via-indigo-400/60 to-indigo-400/0"></div>
+                    </div>
+                    <div class="absolute -bottom-10 -left-12 glass-panel rounded-2xl p-3 backdrop-blur-md border border-white/10 w-56">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono text-cyan-300">
+                            <div class="w-2 h-2 rounded-full bg-red-400"></div>
+                            <div class="w-2 h-2 rounded-full bg-yellow-400"></div>
+                            <div class="w-2 h-2 rounded-full bg-green-400"></div>
+                            <span class="ml-2 text-slate-400">deploy.sh</span>
+                        </div>
+                        <div class="mt-2 font-mono text-[11px] text-slate-300">
+                            <span class="text-cyan-400">$></span> npm run build<br>
+                            <span class="text-green-400">✔</span> Compiled successfully<br>
+                            <span class="text-cyan-400">$></span> Derflash deploy --cluster
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 z-20 opacity-70 hover:opacity-100 transition">
+            <span class="text-[10px] tracking-widest text-slate-400 font-mono" data-i18n="scroll_label">SCROLL</span>
+            <div class="w-[1px] h-12 bg-gradient-to-b from-cyan-400/80 to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-cyan-400 font-mono text-sm tracking-wider" data-i18n="services_tag">// CORE CAPABILITIES</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-3 bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent" data-i18n="services_title">What we build</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-7">
+                <!-- Web -->
+                <div class="group bg-white/5 border border-white/10 rounded-2xl p-7 hover:border-cyan-500/40 transition-all duration-500 hover:-translate-y-1 backdrop-blur-sm">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 flex items-center justify-center mb-5 group-hover:scale-110 transition">
+                        <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" data-i18n="service_web_title">Web Development</h3>
+                    <p class="text-slate-400 text-sm" data-i18n="service_web_desc">We create modern websites and platforms that help your business grow, attract customers, and work smoothly online.</p>
+                </div>
+                <!-- Mobile -->
+                <div class="group bg-white/5 border border-white/10 rounded-2xl p-7 hover:border-cyan-500/40 transition-all duration-500 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" data-i18n="service_mobile_title">Mobile Apps</h3>
+                    <p class="text-slate-400 text-sm" data-i18n="service_mobile_desc">We build mobile apps that are easy to use, fast, and work even with limited internet, helping you stay connected with your customers.</p>
+                </div>
+                <!-- Systems -->
+                <div class="group bg-white/5 border border-white/10 rounded-2xl p-7 hover:border-cyan-500/40 transition-all duration-500 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/20 to-purple-500/20 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" data-i18n="service_systems_title">Business Systems</h3>
+                    <p class="text-slate-400 text-sm" data-i18n="service_systems_desc">We develop custom systems to manage your operations, automate tasks, and give you better control over your business.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION -->
+    <section id="portfolio" class="py-16 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <span class="text-cyan-400 font-mono text-sm tracking-wider border border-cyan-500/20 rounded-full px-4 py-1 inline-block bg-cyan-500/5" data-i18n="portfolio_tag">// Featured Solutions</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-5" data-i18n="portfolio_title">Our technology portfolio</h2>
+                <p class="text-slate-400 mt-3 max-w-2xl mx-auto" data-i18n="portfolio_desc">Proven platforms driving business, education, mobility, and sustainability across Mozambique</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+                <!-- 54Links -->
+                <a href="https://54links.com" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden glow-border-card card-hover group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-slate-900/40 to-slate-900/70 z-10"></div>
+                        <img src="/img/54links.jfif" alt="54Links" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-slate-900 to-transparent z-20"></div>
+                        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-slate-300 border border-slate-500/30" data-i18n="badge_54links">Professional Network</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">54Links</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4" data-i18n="desc_54links">Business networking platform connecting African founders, professionals, and enterprises. Discover opportunities, jobs, events, and trusted partners — all with verified profiles and enterprise-grade security.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] font-mono text-slate-400 bg-slate-400/10 px-2 py-1 rounded" data-i18n="tag_ai_matching">AI Matching</span>
+                            <span class="text-[10px] font-mono text-slate-400 bg-slate-400/10 px-2 py-1 rounded" data-i18n="tag_verified">Verified Members</span>
+                            <span class="text-[10px] font-mono text-slate-400 bg-slate-400/10 px-2 py-1 rounded" data-i18n="tag_opps">Opportunities Hub</span>
+                        </div>
+                        <div class="mt-5"><span class="inline-flex items-center gap-1.5 text-slate-400 text-sm font-medium group-hover:text-slate-300 transition" data-i18n="view_platform">View Platform <svg class="w-4 h-4 group-hover:translate-x-0.5 transition inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></span></div>
+                    </div>
+                </a>
+
+                <!-- Vierp ERP -->
+                <a href="https://vierp.visum.co.mz/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden glow-border-card card-hover group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/40 to-slate-900/70 z-10"></div>
+                        <img src="/img/vierp.png" alt="Vierp ERP" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-slate-900 to-transparent z-20"></div>
+                        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-indigo-300 border border-indigo-500/30" data-i18n="badge_vierp">Enterprise Resource</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Vierp ERP</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4" data-i18n="desc_vierp">All-in-one enterprise system: project management, accounting, HR, CRM, and inventory — modular and fully customizable.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] font-mono text-indigo-400 bg-indigo-400/10 px-2 py-1 rounded">Microservices</span>
+                            <span class="text-[10px] font-mono text-indigo-400 bg-indigo-400/10 px-2 py-1 rounded">PostgreSQL</span>
+                        </div>
+                        <div class="mt-5"><span class="inline-flex items-center gap-1.5 text-indigo-400 text-sm font-medium group-hover:text-indigo-300 transition" data-i18n="view_platform">View Platform <svg class="w-4 h-4 group-hover:translate-x-0.5 transition inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></span></div>
+                    </div>
+                </a>
+
+                <!-- VLMS -->
+                <a href="https://vlms.visum.co.mz/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden glow-border-card card-hover group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-900/40 to-slate-900/70 z-10"></div>
+                        <img src="/img/vlms.png" alt="VLMS" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-slate-900 to-transparent z-20"></div>
+                        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-emerald-300 border border-emerald-500/30" data-i18n="badge_vlms">Loan Management</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">VLMS</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4" data-i18n="desc_vlms">Secure microcredit management system for client administration, automated contracts, repayment tracking, and regulatory reporting.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] font-mono text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded">KYC Module</span>
+                            <span class="text-[10px] font-mono text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded">Compliance</span>
+                        </div>
+                        <div class="mt-5"><span class="inline-flex items-center gap-1.5 text-emerald-400 text-sm font-medium group-hover:text-emerald-300 transition" data-i18n="view_system">View System <svg class="w-4 h-4 group-hover:translate-x-0.5 transition inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></span></div>
+                    </div>
+                </a>
+
+                <!-- Kaziwane -->
+                <div class="rounded-2xl overflow-hidden glow-border-card card-hover group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-900/40 to-slate-900/70 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80" alt="Kaziwane" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-slate-900 to-transparent z-20"></div>
+                        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-blue-300 border border-blue-500/30" data-i18n="badge_kaziwane">Data Collection</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Kaziwane</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4" data-i18n="desc_kaziwane">Android application for structured field data collection, offline form submission, GPS tagging, and automated PDF reporting.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] font-mono text-blue-400 bg-blue-400/10 px-2 py-1 rounded">Kotlin</span>
+                            <span class="text-[10px] font-mono text-blue-400 bg-blue-400/10 px-2 py-1 rounded">Offline Sync</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Imara -->
+                <a href="https://imara.co.mz/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden glow-border-card card-hover group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-cyan-900/40 to-slate-900/70 z-10"></div>
+                        <img src="/img/imara.png" alt="Imara" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-slate-900 to-transparent z-20"></div>
+                        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-cyan-300 border border-cyan-500/30" data-i18n="badge_imara">Learning & Consulting</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 flex items-center gap-2">Imara <span class="text-xs bg-white/5 px-2 py-0.5 rounded-full text-slate-300">v2.0</span></h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4" data-i18n="desc_imara">E-learning & business consulting platform with strategy, feasibility studies, and financial management tools for African enterprises.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] font-mono text-cyan-400 bg-cyan-400/10 px-2 py-1 rounded">React</span>
+                            <span class="text-[10px] font-mono text-cyan-400 bg-cyan-400/10 px-2 py-1 rounded">Node.js</span>
+                            <span class="text-[10px] font-mono text-cyan-400 bg-cyan-400/10 px-2 py-1 rounded">AI Analytics</span>
+                        </div>
+                        <div class="mt-5"><span class="inline-flex items-center gap-1.5 text-cyan-400 text-sm font-medium group-hover:text-cyan-300 transition" data-i18n="view_website">View Website <svg class="w-4 h-4 group-hover:translate-x-0.5 transition inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></span></div>
+                    </div>
+                </a>
+
+                <!-- ARS Beta -->
+                <a href="https://www.arsbeta-mz.com/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden glow-border-card card-hover group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-amber-900/40 to-slate-900/70 z-10"></div>
+                        <img src="/img/ars-2.jpg" alt="ARS Beta" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-slate-900 to-transparent z-20"></div>
+                        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-amber-300 border border-amber-500/30" data-i18n="badge_ars">AI-Powered Finance</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-bold">ARS Beta</h3>
+                            <span class="text-[10px] font-mono bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full">Beta</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4" data-i18n="desc_ars">Next-generation accounting platform with integrated AI for automated invoice processing, intelligent reconciliation, predictive cash flow analytics, and real-time tax compliance. Built for modern African enterprises seeking financial intelligence.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] font-mono text-amber-400 bg-amber-400/10 px-2 py-1 rounded" data-i18n="tag_ai_recon">AI Reconciliation</span>
+                            <span class="text-[10px] font-mono text-amber-400 bg-amber-400/10 px-2 py-1 rounded" data-i18n="tag_analytics">Smart Analytics</span>
+                            <span class="text-[10px] font-mono text-amber-400 bg-amber-400/10 px-2 py-1 rounded" data-i18n="tag_tax">Tax Engine</span>
+                        </div>
+                        <div class="mt-5"><span class="inline-flex items-center gap-1.5 text-amber-400 text-sm font-medium group-hover:text-amber-300 transition" data-i18n="view_platform">View Platform <svg class="w-4 h-4 group-hover:translate-x-0.5 transition inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></span></div>
+                    </div>
+                </a>
+
+                <!-- Kutiza -->
+                <a href="https://kutiza-cs.com/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden glow-border-card card-hover group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-900/50 to-slate-900/70 z-10"></div>
+                        <img src="/img/kutiza.png" alt="Kutiza" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-slate-900 to-transparent z-20"></div>
+                        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-blue-300 border border-blue-500/30" data-i18n="badge_kutiza">HR & Recruitment</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Kutiza Consultoria & Serviços</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4" data-i18n="desc_kutiza">Integrated corporate website featuring a complete job application management system — automated vacancy listings, candidate tracking, resume parsing, and recruiter dashboard. Streamlines talent acquisition for Mozambican companies.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] font-mono text-blue-400 bg-blue-400/10 px-2 py-1 rounded" data-i18n="tag_job_portal">Job Portal</span>
+                            <span class="text-[10px] font-mono text-blue-400 bg-blue-400/10 px-2 py-1 rounded" data-i18n="tag_resume">Resume Parser</span>
+                            <span class="text-[10px] font-mono text-blue-400 bg-blue-400/10 px-2 py-1 rounded" data-i18n="tag_recruiter">Recruiter Dashboard</span>
+                        </div>
+                        <div class="mt-5"><span class="inline-flex items-center gap-1.5 text-blue-400 text-sm font-medium group-hover:text-blue-300 transition" data-i18n="view_website">View Website <svg class="w-4 h-4 group-hover:translate-x-0.5 transition inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></span></div>
+                    </div>
+                </a>
+
+                <!-- Amar é Servir -->
+                <a href="http://amareservir.co.mz/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden glow-border-card card-hover group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-red-900/40 to-slate-900/70 z-10"></div>
+                        <img src="/img/amareservir.jpg" alt="Amar é Servir" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-slate-900 to-transparent z-20"></div>
+                        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-red-300 border border-red-500/30" data-i18n="badge_amar">Social Impact</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Amar é Servir</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4" data-i18n="desc_amar">Faith-based action and donation platform empowering community engagement — secure online giving, volunteer coordination, event management, and real-time impact tracking. Connects donors with verified social causes across Mozambique.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] font-mono text-red-400 bg-red-400/10 px-2 py-1 rounded" data-i18n="tag_donation">Donation Gateway</span>
+                            <span class="text-[10px] font-mono text-red-400 bg-red-400/10 px-2 py-1 rounded" data-i18n="tag_volunteer">Volunteer Hub</span>
+                            <span class="text-[10px] font-mono text-red-400 bg-red-400/10 px-2 py-1 rounded" data-i18n="tag_impact">Impact Dashboard</span>
+                        </div>
+                        <div class="mt-5"><span class="inline-flex items-center gap-1.5 text-red-400 text-sm font-medium group-hover:text-red-300 transition" data-i18n="view_website">View Website <svg class="w-4 h-4 group-hover:translate-x-0.5 transition inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></span></div>
+                    </div>
+                </a>
+
+                <!-- DrOnline MZ -->
+                <a href="https://www.instagram.com/dronlinemz" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden glow-border-card card-hover group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-sky-900/40 to-slate-900/70 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80" alt="DrOnline MZ" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-slate-900 to-transparent z-20"></div>
+                        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-sky-300 border border-sky-500/30" data-i18n="badge_dronline">Digital Health</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">DrOnline MZ</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4" data-i18n="desc_dronline">Digital telemedicine platform connecting Mozambican patients with licensed doctors via video consultations, chat, and phone. Features online prescriptions, electronic health records, and 24/7 access to primary care — reducing barriers to healthcare across urban and rural Mozambique.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] font-mono text-sky-400 bg-sky-400/10 px-2 py-1 rounded" data-i18n="tag_teleconsult">Teleconsultation</span>
+                            <span class="text-[10px] font-mono text-sky-400 bg-sky-400/10 px-2 py-1 rounded" data-i18n="tag_eprescription">e-Prescriptions</span>
+                            <span class="text-[10px] font-mono text-sky-400 bg-sky-400/10 px-2 py-1 rounded" data-i18n="tag_remote_care">Remote Care</span>
+                        </div>
+                        <div class="mt-5"><span class="inline-flex items-center gap-1.5 text-sky-400 text-sm font-medium group-hover:text-sky-300 transition" data-i18n="view_instagram">View Instagram <svg class="w-4 h-4 group-hover:translate-x-0.5 transition inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></span></div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-12">
+                    <span class="text-cyan-400 font-mono text-sm tracking-wider border border-cyan-500/20 rounded-full px-4 py-1 inline-block bg-cyan-500/5" data-i18n="contact_tag">// Get in touch</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-5" data-i18n="contact_title">Let's build the future together</h2>
+                    <p class="text-slate-400 mt-3" data-i18n="contact_subtitle">Have a project in mind? Reach out — we'd love to collaborate.</p>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-white/5 rounded-2xl p-6 border border-white/10 backdrop-blur-sm card-hover">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-4"><svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg></div>
+                        <h3 class="text-lg font-semibold mb-1" data-i18n="contact_office">Maputo Office</h3>
+                        <p class="text-slate-400 text-sm">Maputo, Mozambique</p>
+                    </div>
+                    <div class="bg-white/5 rounded-2xl p-6 border border-white/10 backdrop-blur-sm card-hover">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-4"><svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg></div>
+                        <h3 class="text-lg font-semibold mb-1" data-i18n="contact_phone">Phone</h3>
+                        <p class="text-slate-400 text-sm">(+258) 85 646 2304</p>
+                    </div>
+                    <div class="bg-white/5 rounded-2xl p-6 border border-white/10 backdrop-blur-sm card-hover">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-4"><svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg></div>
+                        <h3 class="text-lg font-semibold mb-1" data-i18n="contact_email">Email</h3>
+                        <p class="text-slate-400 text-sm">team@derflash.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-10 border-t border-white/5 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <img src="/img/logo/logo.png" alt="Derflash" class="h-6 w-auto" style="max-width:100px;">
+                    <span class="font-bold tracking-widest text-sm">DERFLASH</span>
+                    <span class="text-[10px] font-mono text-cyan-400/70 border-l border-white/20 pl-3" data-i18n="footer_tagline">Exciting Technologies</span>
+                </div>
+                <div class="text-sm text-slate-500" data-i18n="footer_copy">© 2026 Derflash — Innovation from Mozambique</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ─── TRANSLATIONS ─────────────────────────────────────────────────────
+        const translations = {
+            en: {
+                // Nav
+                nav_portfolio: "Portfolio",
+                nav_contact: "Contact",
+                nav_cta: "Contact",
+                // Hero
+                hero_tag: "// TECH ECOSYSTEM",
+                hero_h1_line1: "Engineering the",
+                hero_h1_line2: "digital frontier",
+                hero_h1_line3: "from Mozambique.",
+                hero_desc: "Mozambican technology company solving real-world problems. We build web platforms, mobile applications and complex modular systems that deliver measurable business results.",
+                hero_cta_explore: "Explore solutions",
+                hero_cta_connect: "Connect with us",
+                hero_badge_security: "Enterprise-grade security",
+                hero_badge_ai: "AI-ready infrastructure",
+                scroll_label: "SCROLL",
+                // Services
+                services_tag: "// CORE CAPABILITIES",
+                services_title: "What we build",
+                service_web_title: "Web Development",
+                service_web_desc: "We create modern websites and platforms that help your business grow, attract customers, and work smoothly online.",
+                service_mobile_title: "Mobile Apps",
+                service_mobile_desc: "We build mobile apps that are easy to use, fast, and work even with limited internet, helping you stay connected with your customers.",
+                service_systems_title: "Business Systems",
+                service_systems_desc: "We develop custom systems to manage your operations, automate tasks, and give you better control over your business.",
+                // Portfolio
+                portfolio_tag: "// Featured Solutions",
+                portfolio_title: "Our technology portfolio",
+                portfolio_desc: "Proven platforms driving business, education, mobility, and sustainability across Mozambique",
+                // Card badges & links
+                badge_54links: "Professional Network",
+                desc_54links: "Business networking platform connecting African founders, professionals, and enterprises. Discover opportunities, jobs, events, and trusted partners — all with verified profiles and enterprise-grade security.",
+                tag_ai_matching: "AI Matching",
+                tag_verified: "Verified Members",
+                tag_opps: "Opportunities Hub",
+                badge_vierp: "Enterprise Resource",
+                desc_vierp: "All-in-one enterprise system: project management, accounting, HR, CRM, and inventory — modular and fully customizable.",
+                badge_vlms: "Loan Management",
+                desc_vlms: "Secure microcredit management system for client administration, automated contracts, repayment tracking, and regulatory reporting.",
+                badge_kaziwane: "Data Collection",
+                desc_kaziwane: "Android application for structured field data collection, offline form submission, GPS tagging, and automated PDF reporting.",
+                badge_imara: "Learning & Consulting",
+                desc_imara: "E-learning & business consulting platform with strategy, feasibility studies, and financial management tools for African enterprises.",
+                badge_ars: "AI-Powered Finance",
+                desc_ars: "Next-generation accounting platform with integrated AI for automated invoice processing, intelligent reconciliation, predictive cash flow analytics, and real-time tax compliance. Built for modern African enterprises seeking financial intelligence.",
+                tag_ai_recon: "AI Reconciliation",
+                tag_analytics: "Smart Analytics",
+                tag_tax: "Tax Engine",
+                badge_kutiza: "HR & Recruitment",
+                desc_kutiza: "Integrated corporate website featuring a complete job application management system — automated vacancy listings, candidate tracking, resume parsing, and recruiter dashboard. Streamlines talent acquisition for Mozambican companies.",
+                tag_job_portal: "Job Portal",
+                tag_resume: "Resume Parser",
+                tag_recruiter: "Recruiter Dashboard",
+                badge_amar: "Social Impact",
+                desc_amar: "Faith-based action and donation platform empowering community engagement — secure online giving, volunteer coordination, event management, and real-time impact tracking. Connects donors with verified social causes across Mozambique.",
+                tag_donation: "Donation Gateway",
+                tag_volunteer: "Volunteer Hub",
+                tag_impact: "Impact Dashboard",
+                badge_dronline: "Digital Health",
+                desc_dronline: "Digital telemedicine platform connecting Mozambican patients with licensed doctors via video consultations, chat, and phone. Features online prescriptions, electronic health records, and 24/7 access to primary care — reducing barriers to healthcare across urban and rural Mozambique.",
+                tag_teleconsult: "Teleconsultation",
+                tag_eprescription: "e-Prescriptions",
+                tag_remote_care: "Remote Care",
+                view_platform: "View Platform",
+                view_system: "View System",
+                view_website: "View Website",
+                view_instagram: "View Instagram",
+                // Contact
+                contact_tag: "// Get in touch",
+                contact_title: "Let's build the future together",
+                contact_subtitle: "Have a project in mind? Reach out — we'd love to collaborate.",
+                contact_office: "Maputo Office",
+                contact_phone: "Phone",
+                contact_email: "Email",
+                // Footer
+                footer_tagline: "Exciting Technologies",
+                footer_copy: "© 2026 Derflash — Innovation from Mozambique",
+            },
+            pt: {
+                // Nav
+                nav_portfolio: "Portfólio",
+                nav_contact: "Contacto",
+                nav_cta: "Contacto",
+                // Hero
+                hero_tag: "// ECOSSISTEMA TECNOLÓGICO",
+                hero_h1_line1: "Engenharia da",
+                hero_h1_line2: "fronteira digital",
+                hero_h1_line3: "de Moçambique.",
+                hero_desc: "Empresa moçambicana de tecnologia a resolver problemas reais. Criamos plataformas web, aplicações móveis e sistemas modulares complexos que geram resultados mensuráveis.",
+                hero_cta_explore: "Ver soluções",
+                hero_cta_connect: "Fale connosco",
+                hero_badge_security: "Segurança empresarial",
+                hero_badge_ai: "Infraestrutura pronta para IA",
+                scroll_label: "ROLAR",
+                // Services
+                services_tag: "// CAPACIDADES PRINCIPAIS",
+                services_title: "O que construímos",
+                service_web_title: "Desenvolvimento Web",
+                service_web_desc: "Criamos websites e plataformas modernas que ajudam o seu negócio a crescer, atrair clientes e funcionar sem problemas online.",
+                service_mobile_title: "Aplicações Móveis",
+                service_mobile_desc: "Desenvolvemos apps móveis fáceis de usar, rápidas e que funcionam mesmo com internet limitada, mantendo-o conectado com os seus clientes.",
+                service_systems_title: "Sistemas Empresariais",
+                service_systems_desc: "Desenvolvemos sistemas personalizados para gerir as suas operações, automatizar tarefas e dar-lhe maior controlo sobre o seu negócio.",
+                // Portfolio
+                portfolio_tag: "// Soluções em Destaque",
+                portfolio_title: "O nosso portfólio tecnológico",
+                portfolio_desc: "Plataformas comprovadas a impulsionar negócios, educação, mobilidade e sustentabilidade em Moçambique",
+                // Card badges & links
+                badge_54links: "Rede Profissional",
+                desc_54links: "Plataforma de networking empresarial que conecta fundadores, profissionais e empresas africanas. Descubra oportunidades, empregos, eventos e parceiros de confiança — com perfis verificados e segurança empresarial.",
+                tag_ai_matching: "Correspondência por IA",
+                tag_verified: "Membros Verificados",
+                tag_opps: "Hub de Oportunidades",
+                badge_vierp: "Recurso Empresarial",
+                desc_vierp: "Sistema empresarial completo: gestão de projectos, contabilidade, RH, CRM e inventário — modular e totalmente personalizável.",
+                badge_vlms: "Gestão de Crédito",
+                desc_vlms: "Sistema seguro de gestão de microcrédito para administração de clientes, contratos automatizados, acompanhamento de reembolsos e relatórios regulatórios.",
+                badge_kaziwane: "Recolha de Dados",
+                desc_kaziwane: "Aplicação Android para recolha estruturada de dados em campo, submissão offline de formulários, marcação GPS e relatórios PDF automáticos.",
+                badge_imara: "Aprendizagem & Consultoria",
+                desc_imara: "Plataforma de e-learning e consultoria empresarial com ferramentas de estratégia, estudos de viabilidade e gestão financeira para empresas africanas.",
+                badge_ars: "Finanças com IA",
+                desc_ars: "Plataforma contabilística de próxima geração com IA integrada para processamento automático de facturas, reconciliação inteligente, análise preditiva de fluxo de caixa e conformidade fiscal em tempo real. Concebida para empresas africanas modernas.",
+                tag_ai_recon: "Reconciliação por IA",
+                tag_analytics: "Análise Inteligente",
+                tag_tax: "Motor Fiscal",
+                badge_kutiza: "RH & Recrutamento",
+                desc_kutiza: "Website corporativo integrado com sistema completo de gestão de candidaturas — listagens automáticas de vagas, acompanhamento de candidatos, análise de currículos e painel de recrutamento.",
+                tag_job_portal: "Portal de Emprego",
+                tag_resume: "Análise de Currículos",
+                tag_recruiter: "Painel de Recrutamento",
+                badge_amar: "Impacto Social",
+                desc_amar: "Plataforma de acção e doação com base na fé que capacita o envolvimento comunitário — doações online seguras, coordenação de voluntários, gestão de eventos e monitorização de impacto em tempo real.",
+                tag_donation: "Portal de Doações",
+                tag_volunteer: "Hub de Voluntariado",
+                tag_impact: "Painel de Impacto",
+                badge_dronline: "Saúde Digital",
+                desc_dronline: "Plataforma de telemedicina digital que conecta pacientes moçambicanos com médicos licenciados através de consultas por vídeo, chat e telefone. Inclui prescrições online, registos de saúde electrónicos e acesso 24/7 a cuidados primários.",
+                tag_teleconsult: "Teleconsulta",
+                tag_eprescription: "e-Prescrições",
+                tag_remote_care: "Cuidados Remotos",
+                view_platform: "Ver Plataforma",
+                view_system: "Ver Sistema",
+                view_website: "Ver Website",
+                view_instagram: "Ver Instagram",
+                // Contact
+                contact_tag: "// Fale connosco",
+                contact_title: "Vamos construir o futuro juntos",
+                contact_subtitle: "Tem um projecto em mente? Entre em contacto — adoraríamos colaborar.",
+                contact_office: "Escritório de Maputo",
+                contact_phone: "Telefone",
+                contact_email: "E-mail",
+                // Footer
+                footer_tagline: "Tecnologias Excitantes",
+                footer_copy: "© 2026 Derflash — Inovação de Moçambique",
+            }
+        };
+
+        // ─── ENGINE ───────────────────────────────────────────────────────────
+        let currentLang = localStorage.getItem('derflash_lang') || 'en';
+
+        function applyLanguage(lang) {
+            const t = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key] !== undefined) {
+                    // Preserve child SVGs — only update text nodes
+                    const svgChildren = Array.from(el.querySelectorAll('svg'));
+                    if (svgChildren.length > 0) {
+                        // Remove text nodes, keep SVG
+                        Array.from(el.childNodes).forEach(node => {
+                            if (node.nodeType === Node.TEXT_NODE) node.remove();
+                        });
+                        el.insertAdjacentText('afterbegin', t[key] + ' ');
+                    } else {
+                        el.textContent = t[key];
+                    }
+                }
+            });
+            document.getElementById('currentLang').textContent = lang.toUpperCase();
+            document.documentElement.lang = lang;
+            localStorage.setItem('derflash_lang', lang);
+
+            // Visual feedback on button
+            const btn = document.getElementById('langToggle');
+            if (lang === 'pt') {
+                btn.classList.add('lang-active-pt');
+            } else {
+                btn.classList.remove('lang-active-pt');
+            }
+        }
+
+        applyLanguage(currentLang);
+
+        document.getElementById('langToggle').addEventListener('click', () => {
+            currentLang = currentLang === 'en' ? 'pt' : 'en';
+            applyLanguage(currentLang);
+        });
+
+        // ─── SMOOTH SCROLL ────────────────────────────────────────────────────
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>

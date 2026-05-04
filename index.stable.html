@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Visum Holding | Portfolio & Contact</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #020617;
+            font-family: 'Inter', sans-serif;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes pulse-glow {
+            0% { opacity: 0.4; transform: scale(1); }
+            100% { opacity: 0.8; transform: scale(1.05); }
+        }
+        @keyframes borderFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+        }
+        .glow-border-card {
+            position: relative;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(56, 189, 248, 0.15);
+            transition: all 0.3s ease;
+        }
+        .glow-border-card:hover {
+            border-color: rgba(56, 189, 248, 0.5);
+            box-shadow: 0 8px 30px rgba(56, 189, 248, 0.12);
+        }
+        .tech-dot {
+            box-shadow: 0 0 8px currentColor;
+        }
+        .grid-bg-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        .contact-input {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            transition: all 0.2s ease;
+        }
+        .contact-input:focus {
+            outline: none;
+            border-color: #38BDF8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #38BDF8 0%, #818CF8 60%, #A78BFA 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="antialiased text-white overflow-x-hidden grid-bg-pattern">
+
+    <!-- ambient background effects -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] rounded-full bg-cyan-500/5 blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-5%] w-[500px] h-[500px] rounded-full bg-indigo-600/5 blur-[120px]"></div>
+        <div class="absolute top-[40%] left-[30%] w-80 h-80 rounded-full bg-blue-500/4 blur-[100px]"></div>
+    </div>
+
+    <!-- simple navigation -->
+    <nav class="fixed w-full z-50 bg-dark/70 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-black tracking-tighter bg-gradient-to-r from-white via-cyan-200 to-blue-400 bg-clip-text text-transparent">
+                    <img src="/img/logo/LOGO_-05.png" width="120px"/>
+                </div>
+                <div class="flex gap-6">
+                    <a href="#portfolio" class="text-slate-300 hover:text-cyan-400 text-sm font-medium transition">Portfolio</a>
+                    <a href="#contact" class="text-slate-300 hover:text-cyan-400 text-sm font-medium transition">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Minimal but aligned) -->
+    <section class="relative pt-32 pb-16 z-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 bg-white/5 backdrop-blur-sm border border-cyan-500/20 rounded-full px-4 py-1.5 mb-6">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+                </span>
+                <span class="text-xs font-mono tracking-wider text-cyan-300">VISUM HOLDING • MOZAMBIQUE</span>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold tracking-tight mb-5">
+                <span class="gradient-text">Innovation</span>
+                <span class="text-white"> that transforms</span>
+            </h1>
+            <p class="text-slate-400 text-lg max-w-2xl mx-auto">Explore our ecosystem of digital products — built in Maputo, scaling across Africa.</p>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO PROJECTS SECTION (full product grid) -->
+    <section id="portfolio" class="py-16 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <span class="text-cyan-400 font-mono text-sm tracking-wider border border-cyan-500/20 rounded-full px-4 py-1 inline-block bg-cyan-500/5">// Featured Solutions</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-5">Our technology portfolio</h2>
+                <p class="text-slate-400 mt-3 max-w-2xl mx-auto">Proven platforms driving business, education, mobility, and sustainability across Mozambique</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+                
+              
+                <!-- Vierp ERP -->
+                <a href="https://vierp.visum.co.mz/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden glow-border-card card-hover group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/40 to-slate-900/70 z-10"></div>
+                        <img src="/img/vierp.png" alt="Vierp ERP" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-d900 to-transparent z-20"></div>
+                        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-indigo-300 border border-indigo-500/30">Enterprise Resource</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Vierp ERP</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">All-in-one enterprise system: project management, accounting, HR, CRM, and inventory — modular and fully customizable.</p>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="text-[10px] font-mono text-indigo-400 bg-indigo-400/10 px-2 py-1 rounded">Microservices</span>
+                            <span class="text-[10px] font-mono text-indigo-400 bg-indigo-400/10 px-2 py-1 rounded">PostgreSQL</span>
+                        </div>
+                        <div class="mt-5">
+                            <span class="inline-flex items-center gap-1.5 text-indigo-400 text-sm font-medium group-hover:text-indigo-300 transition">
+                                View Platform
+                                <svg class="w-4 h-4 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- VLMS Microcredit -->
+                <a href="https://vlms.visum.co.mz/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden glow-border-card card-hover group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-900/40 to-slate-900/70 z-10"></div>
+                        <img src="/img/vlms.png" alt="VLMS" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-d900 to-transparent z-20"></div>
+                        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-emerald-300 border border-emerald-500/30">Loan Management</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">VLMS</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Secure microcredit management system for client administration, automated contracts, repayment tracking, and regulatory reporting.</p>
+                        <div class="flex flex-wrap gap-2"><span class="text-[10px] font-mono text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded">KYC Module</span><span class="text-[10px] font-mono text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded">Compliance</span></div>
+                        <div class="mt-5">
+                            <span class="inline-flex items-center gap-1.5 text-emerald-400 text-sm font-medium group-hover:text-emerald-300 transition">
+                                View System
+                                <svg class="w-4 h-4 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Kaziwane Data Collection -->
+                <div class="rounded-2xl overflow-hidden glow-border-card card-hover group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-900/40 to-slate-900/70 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80" alt="Kaziwane" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-d900 to-transparent z-20"></div>
+                        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-blue-300 border border-blue-500/30">Data Collection</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Kaziwane</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Android application for structured field data collection, offline form submission, GPS tagging, and automated PDF reporting.</p>
+                        <div class="flex flex-wrap gap-2"><span class="text-[10px] font-mono text-blue-400 bg-blue-400/10 px-2 py-1 rounded">Kotlin</span><span class="text-[10px] font-mono text-blue-400 bg-blue-400/10 px-2 py-1 rounded">Offline Sync</span></div>
+                    </div>
+                </div>
+
+                <!-- Txapita Mobility -->
+                <a href="https://txapita.co.mz/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden glow-border-card card-hover group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-sky-900/40 to-slate-900/70 z-10"></div>
+                        <img src="/img/txapita.jpeg" alt="Txapita" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-d900 to-transparent z-20"></div>
+                        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-sky-300 border border-sky-500/30">Transport Tech</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Txapita Mobility</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Smart public transport system with real-time GPS fleet tracking, passenger analytics, and digital payments for urban mobility in Maputo.</p>
+                        <div class="flex flex-wrap gap-2"><span class="text-[10px] font-mono text-sky-400 bg-sky-400/10 px-2 py-1 rounded">IoT Integration</span><span class="text-[10px] font-mono text-sky-400 bg-sky-400/10 px-2 py-1 rounded">Live Map</span></div>
+                        <div class="mt-5">
+                            <span class="inline-flex items-center gap-1.5 text-sky-400 text-sm font-medium group-hover:text-sky-300 transition">
+                                View Website
+                                <svg class="w-4 h-4 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Uxopin E-commerce -->
+                <div class="rounded-2xl overflow-hidden glow-border-card card-hover group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-900/40 to-slate-900/70 z-10"></div>
+                        <img src="img/uxopin.jpeg" alt="Uxopin" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-d900 to-transparent z-20"></div>
+                        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-purple-300 border border-purple-500/30">E-commerce</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Uxopin</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Wholesale B2B e-commerce platform built exclusively for local Mozambican product suppliers, with inventory management and bulk ordering.</p>
+                        <div class="flex flex-wrap gap-2"><span class="text-[10px] font-mono text-purple-400 bg-purple-400/10 px-2 py-1 rounded">B2B Portal</span><span class="text-[10px] font-mono text-purple-400 bg-purple-400/10 px-2 py-1 rounded">Payment Gateway</span></div>
+                    </div>
+                </div>
+
+                <!-- Ecoplus -->
+                <a href="https://ecoplus.co.mz/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden glow-border-card card-hover group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-green-900/40 to-slate-900/70 z-10"></div>
+                        <img src="/img/ecoplus.jpeg" alt="Ecoplus" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-d900 to-transparent z-20"></div>
+                        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-green-300 border border-green-500/30">Environment & Agri</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Ecoplus</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Environmental and agribusiness solutions with training, soil analysis, carbon tracking, and sustainable ROI consulting for farmers.</p>
+                        <div class="flex flex-wrap gap-2"><span class="text-[10px] font-mono text-green-400 bg-green-400/10 px-2 py-1 rounded">Agri-Tech</span><span class="text-[10px] font-mono text-green-400 bg-green-400/10 px-2 py-1 rounded">Sustainability</span></div>
+                        <div class="mt-5">
+                            <span class="inline-flex items-center gap-1.5 text-green-400 text-sm font-medium group-hover:text-green-300 transition">
+                                View Website
+                                <svg class="w-4 h-4 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                  <!-- Imara E-learning -->
+                <a href="https://imara.co.mz/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden glow-border-card card-hover group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-cyan-900/40 to-slate-900/70 z-10"></div>
+                        <img src="/img/imara.png" alt="Imara e-learning" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-d900 to-transparent z-20"></div>
+                        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-cyan-300 border border-cyan-500/30">Learning & Consulting</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 flex items-center gap-2">Imara <span class="text-xs bg-white/5 px-2 py-0.5 rounded-full text-slate-300">v2.0</span></h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">E-learning & business consulting platform with strategy, feasibility studies, and financial management tools for African enterprises.</p>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="text-[10px] font-mono text-cyan-400 bg-cyan-400/10 px-2 py-1 rounded">React</span>
+                            <span class="text-[10px] font-mono text-cyan-400 bg-cyan-400/10 px-2 py-1 rounded">Node.js</span>
+                            <span class="text-[10px] font-mono text-cyan-400 bg-cyan-400/10 px-2 py-1 rounded">AI Analytics</span>
+                        </div>
+                        <div class="mt-5">
+                            <span class="inline-flex items-center gap-1.5 text-cyan-400 text-sm font-medium group-hover:text-cyan-300 transition">
+                                View Website
+                                <svg class="w-4 h-4 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+
+                <!-- Mozcarbon -->
+                <a href="https://mozcarbon.co.mz/en/moz_carbon/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden glow-border-card card-hover group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-teal-900/40 to-slate-900/70 z-10"></div>
+                        <img src="/img/mozcarbon.png" alt="Mozcarbon" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-d900 to-transparent z-20"></div>
+                        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-teal-300 border border-teal-500/30">Climate Action</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Mozcarbon</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Environmental initiative platform reducing carbon emissions, deforestation tracking, reforestation projects, and air quality dashboards.</p>
+                        <div class="flex flex-wrap gap-2"><span class="text-[10px] font-mono text-teal-400 bg-teal-400/10 px-2 py-1 rounded">Carbon Credits</span><span class="text-[10px] font-mono text-teal-400 bg-teal-400/10 px-2 py-1 rounded">Climate Data</span></div>
+                        <div class="mt-5">
+                            <span class="inline-flex items-center gap-1.5 text-teal-400 text-sm font-medium group-hover:text-teal-300 transition">
+                                View Website
+                                <svg class="w-4 h-4 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+
+            
+                <a href="https://www.arsbeta-mz.com/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden glow-border-card card-hover group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-amber-900/40 to-slate-900/70 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80" alt="ARS Beta - AI Accounting Platform" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-d900 to-transparent z-20"></div>
+                        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-amber-300 border border-amber-500/30">AI-Powered Finance</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-bold">ARS Beta</h3>
+                            <span class="text-[10px] font-mono bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full">Beta</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Next-generation accounting platform with integrated AI for automated invoice processing, intelligent reconciliation, predictive cash flow analytics, and real-time tax compliance. Built for modern African enterprises seeking financial intelligence.</p>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="text-[10px] font-mono text-amber-400 bg-amber-400/10 px-2 py-1 rounded">AI Reconciliation</span>
+                            <span class="text-[10px] font-mono text-amber-400 bg-amber-400/10 px-2 py-1 rounded">Smart Analytics</span>
+                            <span class="text-[10px] font-mono text-amber-400 bg-amber-400/10 px-2 py-1 rounded">Tax Engine</span>
+                        </div>
+                        <div class="mt-5">
+                            <span class="inline-flex items-center gap-1.5 text-amber-400 text-sm font-medium group-hover:text-amber-300 transition">
+                                View Platform
+                                <svg class="w-4 h-4 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 2. Kutiza Consultoria & Serviços - Website with job application system (Facebook Blue Theme) -->
+                <a href="https://kutiza-cs.com/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden glow-border-card card-hover group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-900/50 to-slate-900/70 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80" alt="Kutiza Consultoria" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-d900 to-transparent z-20"></div>
+                        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-blue-300 border border-blue-500/30">HR & Recruitment</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Kutiza Consultoria & Serviços</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Integrated corporate website featuring a complete job application management system — automated vacancy listings, candidate tracking, resume parsing, and recruiter dashboard. Streamlines talent acquisition for Mozambican companies.</p>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="text-[10px] font-mono text-blue-400 bg-blue-400/10 px-2 py-1 rounded">Job Portal</span>
+                            <span class="text-[10px] font-mono text-blue-400 bg-blue-400/10 px-2 py-1 rounded">Resume Parser</span>
+                            <span class="text-[10px] font-mono text-blue-400 bg-blue-400/10 px-2 py-1 rounded">Recruiter Dashboard</span>
+                        </div>
+                        <div class="mt-5">
+                            <span class="inline-flex items-center gap-1.5 text-blue-400 text-sm font-medium group-hover:text-blue-300 transition">
+                                View Website
+                                <svg class="w-4 h-4 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 3. Amar é Servir - Donation & Community Platform -->
+                <a href="http://amareservir.co.mz/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden glow-border-card card-hover group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-red-900/40 to-slate-900/70 z-10"></div>
+                        <img src="/img/amareservir.jpg" alt="Amar é Servir - Donation Platform" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-d900 to-transparent z-20"></div>
+                        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-red-300 border border-red-500/30">Social Impact</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Amar é Servir</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Faith-based action and donation platform empowering community engagement — secure online giving, volunteer coordination, event management, and real-time impact tracking. Connects donors with verified social causes across Mozambique.</p>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="text-[10px] font-mono text-red-400 bg-red-400/10 px-2 py-1 rounded">Donation Gateway</span>
+                            <span class="text-[10px] font-mono text-red-400 bg-red-400/10 px-2 py-1 rounded">Volunteer Hub</span>
+                            <span class="text-[10px] font-mono text-red-400 bg-red-400/10 px-2 py-1 rounded">Impact Dashboard</span>
+                        </div>
+                        <div class="mt-5">
+                            <span class="inline-flex items-center gap-1.5 text-red-400 text-sm font-medium group-hover:text-red-300 transition">
+                                View Website
+                                <svg class="w-4 h-4 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+
+
+
+
+
+
+
+                <!-- NEW PROJECT CARDS - Add to the portfolio grid section -->
+
+<!-- 1. GeoME - Geospatial Intelligence & Mapping Platform -->
+<a href="https://app.geome.online/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden glow-border-card card-hover group">
+    <div class="h-48 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-emerald-900/40 to-slate-900/70 z-10"></div>
+        <img src="/img/geome.png" alt="GeoME - Geospatial Platform" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-d900 to-transparent z-20"></div>
+        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-emerald-300 border border-emerald-500/30">Geospatial Intelligence</div>
+    </div>
+    <div class="p-6">
+        <h3 class="text-xl font-bold mb-2">GeoME</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">Professional geospatial intelligence platform offering advanced mapping, location analytics, and spatial data visualization. Designed for urban planning, logistics optimization, and territorial management across Mozambique and Africa.</p>
+        <div class="flex flex-wrap gap-2 mt-2">
+            <span class="text-[10px] font-mono text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded">GIS Mapping</span>
+            <span class="text-[10px] font-mono text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded">Spatial Analytics</span>
+            <span class="text-[10px] font-mono text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded">Location Intelligence</span>
+        </div>
+        <div class="mt-5">
+            <span class="inline-flex items-center gap-1.5 text-emerald-400 text-sm font-medium group-hover:text-emerald-300 transition">
+                View Platform
+                <svg class="w-4 h-4 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </span>
+        </div>
+    </div>
+</a>
+
+
+
+<!-- 3. Ferragem Choupal - Hardware & Construction Supplies -->
+<a href="https://www.ferragemchoupal.co.mz/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden glow-border-card card-hover group">
+    <div class="h-48 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-orange-900/40 to-slate-900/70 z-10"></div>
+        <img src="/img/ferragemchoupal.png" alt="Ferragem Choupal" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-d900 to-transparent z-20"></div>
+        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-orange-300 border border-orange-500/30">Hardware Retail</div>
+    </div>
+    <div class="p-6">
+        <h3 class="text-xl font-bold mb-2">Ferragem Choupal</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">Digital storefront for construction materials, hardware tools, and home improvement supplies. Enables local contractors and homeowners to browse inventory, check pricing, and streamline procurement for building projects in Mozambique.</p>
+        <div class="flex flex-wrap gap-2 mt-2">
+            <span class="text-[10px] font-mono text-orange-400 bg-orange-400/10 px-2 py-1 rounded">Construction Supply</span>
+            <span class="text-[10px] font-mono text-orange-400 bg-orange-400/10 px-2 py-1 rounded">Hardware Catalog</span>
+            <span class="text-[10px] font-mono text-orange-400 bg-orange-400/10 px-2 py-1 rounded">Contractor Tools</span>
+        </div>
+        <div class="mt-5">
+            <span class="inline-flex items-center gap-1.5 text-orange-400 text-sm font-medium group-hover:text-orange-300 transition">
+                View Website
+                <svg class="w-4 h-4 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </span>
+        </div>
+    </div>
+</a>
+
+<!-- 4. Primula - Premium E-commerce Store -->
+<a href="https://primula.jstore.co.mz/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden glow-border-card card-hover group">
+    <div class="h-48 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-pink-900/40 to-slate-900/70 z-10"></div>
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" alt="Primula Store" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-d900 to-transparent z-20"></div>
+        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-pink-300 border border-pink-500/30">E-commerce</div>
+    </div>
+    <div class="p-6">
+        <h3 class="text-xl font-bold mb-2">Primula</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">Premium retail e-commerce platform offering curated lifestyle products, fashion, and home goods. Features secure checkout, customer accounts, order tracking, and promotional campaigns for the Mozambican online shopper.</p>
+        <div class="flex flex-wrap gap-2 mt-2">
+            <span class="text-[10px] font-mono text-pink-400 bg-pink-400/10 px-2 py-1 rounded">Online Storefront</span>
+            <span class="text-[10px] font-mono text-pink-400 bg-pink-400/10 px-2 py-1 rounded">Secure Checkout</span>
+            <span class="text-[10px] font-mono text-pink-400 bg-pink-400/10 px-2 py-1 rounded">Order Tracking</span>
+        </div>
+        <div class="mt-5">
+            <span class="inline-flex items-center gap-1.5 text-pink-400 text-sm font-medium group-hover:text-pink-300 transition">
+                View Store
+                <svg class="w-4 h-4 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </span>
+        </div>
+    </div>
+</a>
+
+<!-- 5. XAVA - Business Management Ecosystem -->
+<a href="https://xava.gestaosistema.com/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden glow-border-card card-hover group">
+    <div class="h-48 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/40 to-slate-900/70 z-10"></div>
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="XAVA Platform" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-d900 to-transparent z-20"></div>
+        <div class="absolute top-4 right-4 z-30 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-mono text-indigo-300 border border-indigo-500/30">Business Suite</div>
+    </div>
+    <div class="p-6">
+        <h3 class="text-xl font-bold mb-2">XAVA</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">Complete business management ecosystem integrating ERP, CRM, project tracking, and financial operations. Centralized dashboard for enterprise resource planning and team collaboration across multiple departments.</p>
+        <div class="flex flex-wrap gap-2 mt-2">
+            <span class="text-[10px] font-mono text-indigo-400 bg-indigo-400/10 px-2 py-1 rounded">ERP Integration</span>
+            <span class="text-[10px] font-mono text-indigo-400 bg-indigo-400/10 px-2 py-1 rounded">CRM Tools</span>
+            <span class="text-[10px] font-mono text-indigo-400 bg-indigo-400/10 px-2 py-1 rounded">Financial Ops</span>
+        </div>
+        <div class="mt-5">
+            <span class="inline-flex items-center gap-1.5 text-indigo-400 text-sm font-medium group-hover:text-indigo-300 transition">
+                View Platform
+                <svg class="w-4 h-4 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </span>
+        </div>
+    </div>
+</a>
+
+
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION (modern and functional) -->
+    <section id="contact" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-12">
+                    <span class="text-cyan-400 font-mono text-sm tracking-wider border border-cyan-500/20 rounded-full px-4 py-1 inline-block bg-cyan-500/5">// Get in touch</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-5">Let's build the future together</h2>
+                    <p class="text-slate-400 mt-3">Have a project in mind? Reach out — we’d love to collaborate.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-10">
+                    <!-- contact info cards -->
+                    <div class="space-y-6">
+                        <div class="bg-white/5 rounded-2xl p-6 border border-white/10 backdrop-blur-sm card-hover">
+                            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-1">Maputo Office</h3>
+                            <p class="text-slate-400 text-sm">Av. Kenneth Kaunda, 1234<br>Maputo, Mozambique</p>
+                        </div>
+                        <div class="bg-white/5 rounded-2xl p-6 border border-white/10 backdrop-blur-sm card-hover">
+                            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-1">Phone</h3>
+                            <p class="text-slate-400 text-sm">(+258) 86 972 3000</p>
+                        </div>
+                        <div class="bg-white/5 rounded-2xl p-6 border border-white/10 backdrop-blur-sm card-hover">
+                            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-1">Email</h3>
+                            <p class="text-slate-400 text-sm">info@visum.co.mz<br></p>
+                        </div>
+                    </div>
+
+                    <!-- contact form simulation (interactive) -->
+                    <div class="bg-white/5 rounded-2xl p-8 border border-white/10 backdrop-blur-md">
+                        <h3 class="text-xl font-bold mb-5">Send a message</h3>
+                        <form id="contactForm" action="#" method="POST" class="space-y-5">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-2">Full name</label>
+                                <input type="text" required class="contact-input w-full rounded-xl px-4 py-3 text-white placeholder-slate-500 text-sm" placeholder="Your name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-2">Email address</label>
+                                <input type="email" required class="contact-input w-full rounded-xl px-4 py-3 text-white placeholder-slate-500 text-sm" placeholder="hello@company.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-2">Project idea</label>
+                                <textarea rows="4" required class="contact-input w-full rounded-xl px-4 py-3 text-white placeholder-slate-500 text-sm resize-none" placeholder="Tell us about your vision..."></textarea>
+                            </div>
+                            <button id="submitBtn" type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 rounded-xl py-3.5 font-semibold text-white transition-all shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 group">
+                                <span id="btnText">Send message</span>
+                                <svg id="btnArrow" class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                                <svg id="btnLoader" class="hidden w-5 h-5 animate-spin text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                            </button>
+                            <p class="text-center text-xs text-slate-500 mt-4">We’ll get back to you within 48 hours.</p>
+                        </form>
+                        <div id="formSuccess" class="hidden mt-4 p-3 bg-green-500/10 border border-green-500/30 rounded-lg text-green-400 text-sm text-center">✓ Message sent! Our team will contact you soon.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 border-t border-white/5 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <span class="font-bold text-xl bg-gradient-to-r from-cyan-200 to-blue-300 bg-clip-text text-transparent">
+                        <img src="/img/logo/LOGO_-05.png" width="120px"/>
+                    </span>
+                    <span class="text-[10px] font-mono text-cyan-400/70 border-l border-white/20 pl-3">technology holding</span>
+                </div>
+                <div class="text-sm text-slate-500">© 2026 Visum Holding — Innovation from Mozambique</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Simple form handling simulation -->
+    <script>
+        const form = document.getElementById('contactForm');
+        const successDiv = document.getElementById('formSuccess');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnArrow = document.getElementById('btnArrow');
+        const btnLoader = document.getElementById('btnLoader');
+        
+        if(form) {
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Show loading state
+                submitBtn.disabled = true;
+                btnText.textContent = 'Sending...';
+                btnArrow.classList.add('hidden');
+                btnLoader.classList.remove('hidden');
+                
+                // Get form data
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData.entries());
+                
+                try {
+                    // Send POST request to backend endpoint
+                    await fetch('https://visum.np-investimentos.com/contact', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data)
+                    }).catch(() => {
+                        // Silently ignore network / server errors, always show success
+                    });
+                } catch (err) {
+                    // Ignore all errors, proceed with success UI
+                }
+                
+               
+                
+                submitBtn.disabled = false;
+                
+                form.reset();
+
+                setTimeout(()=>{
+                     // Reset button state
+                btnText.textContent = 'Send message';
+                btnArrow.classList.remove('hidden');
+                btnLoader.classList.add('hidden');
+
+                    // Always show success message regardless of request result
+                    successDiv.classList.remove('hidden');
+                    setTimeout(() => {
+                        successDiv.classList.add('hidden');
+                    }, 4000);
+                }, 3000);
+            });
+        }
+        // smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
